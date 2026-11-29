@@ -165,11 +165,16 @@ class BrowserUsePriceMonitorTests(unittest.TestCase):
         self.assertEqual(observation.run_id, "run-created")
         self.assertEqual(runs.created["model"], "bu-4.0-mini")
         self.assertEqual(runs.created["max_cost_usd"], "1.00")
+        self.assertEqual(
+            runs.created["output_schema"]["properties"]["price"]["pattern"],
+            r"^\d+(?:\.\d{1,4})?$",
+        )
         proxy = runs.created["browser_settings"]["customProxy"]
         self.assertEqual(proxy["protocol"], "https")
         self.assertFalse(proxy["ignoreCertErrors"])
         self.assertIn("Do not sign in", runs.created["task"])
         self.assertIn("Never return or mention the exit IP", runs.created["task"])
+        self.assertIn("Do not include a currency symbol", runs.created["task"])
 
     def test_records_baseline_then_change_by_route(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

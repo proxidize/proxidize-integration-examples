@@ -23,7 +23,10 @@ OUTPUT_SCHEMA: dict[str, Any] = {
     "properties": {
         "status": {"type": "string", "enum": ["ok", "error"]},
         "product_name": {"type": "string"},
-        "price": {"type": "string"},
+        "price": {
+            "type": "string",
+            "pattern": r"^\d+(?:\.\d{1,4})?$",
+        },
         "currency": {"type": "string"},
         "source_url": {"type": "string"},
         "observed_country_code": {"type": "string"},
@@ -319,6 +322,7 @@ Steps:
 2. Confirm the country code is {json.dumps(route.country_code)}. {city_requirement}
 3. Open {json.dumps(config.target_url)}.
 4. Find the product described by {json.dumps(config.product_hint)} and read one current displayed price and its currency.
+   Return price as digits with an optional decimal point only, such as "69.00". Do not include a currency symbol, thousands separator, or words in price; return the three-letter currency code separately.
 5. Return only the requested structured output. Use status "error" and explain the problem when the product, currency, price, or requested location is ambiguous.
 
 The evidence field must be a short description of the visible product label and price context. It must not include an IP address.

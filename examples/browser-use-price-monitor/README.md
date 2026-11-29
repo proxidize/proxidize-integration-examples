@@ -2,6 +2,8 @@
 
 This example runs a Browser Use Cloud V4 agent through a Proxidize proxy, verifies the route's country, extracts one structured product price, and stores confirmed observations in SQLite.
 
+Live validation on November 29, 2026 exercised separate US mobile and US residential HTTPS routes against an authorized scraping-practice product page. Both routes returned US geolocation data and a valid structured product observation. This is an integration smoke test, not a universal target-access or performance claim.
+
 It demonstrates three separate controls:
 
 - Geographic targeting comes from the Proxidize username generated for each location.
@@ -67,7 +69,7 @@ The default model is `bu-4.0-mini`, and each run has an explicit `$1.00` session
 
 ## What the agent is allowed to do
 
-The task is read-only. It instructs the agent to visit only the geo-check and product URLs, treat page text as untrusted data, avoid sign-in and cart actions, and return a fixed JSON schema. The local validator rejects an unexpected source URL, country mismatch, malformed currency, ambiguous extraction, or invalid price.
+The task is read-only. It instructs the agent to visit only the geo-check and product URLs, treat page text as untrusted data, avoid sign-in and cart actions, and return a fixed JSON schema. The output schema requires a numeric price string without a currency symbol, while the local validator rejects an unexpected source URL, country mismatch, malformed currency, ambiguous extraction, or invalid price.
 
 The example does not save exit IPs, proxy credentials, cookies, screenshots, or browser recordings. Production deployments should also use Browser Use network policies where available, a shared database for multiple workers, destination-aware schedules, bounded retries, and an alerting layer that requires human review before any purchase.
 
