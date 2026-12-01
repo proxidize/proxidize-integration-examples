@@ -1,0 +1,31 @@
+{
+  "target_url": "https://proxidize.com/residential-proxies-pricing/",
+  "expected_country_code": "US",
+  "observed_country_code": "US",
+  "facts": [
+    {
+      "key": "entry_price",
+      "claim": "Residential proxies start at $1/GB with a $25 monthly plan that includes 25GB."
+    },
+    {
+      "key": "coverage",
+      "claim": "Residential proxy coverage spans 195+ countries."
+    },
+    {
+      "key": "targeting",
+      "claim": "Country, city, and ISP targeting are available."
+    },
+    {
+      "key": "sessions",
+      "claim": "Rotating and sticky sessions are supported."
+    },
+    {
+      "key": "protocols",
+      "claim": "HTTP, HTTPS, and SOCKS5 are supported."
+    },
+    {
+      "key": "rollover",
+      "claim": "Paid unused residential bandwidth rolls over."
+    }
+  ]
+}

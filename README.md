@@ -19,6 +19,7 @@ Choose a runnable example below, then open its Proxidize guide for setup details
 | HTTPX | Python 3.11.5+ | Mobile or residential HTTPS | [`httpx_example.py`](examples/python/httpx_example.py) | [Requests and HTTPX integration](https://proxidize.com/integrations/python-requests-httpx/) |
 | AgentMail price monitor | Python 3.11.5+ | Residential HTTPS | [`monitor.py`](examples/agentmail-price-monitor/monitor.py) | [AgentMail integration](https://proxidize.com/integrations/agentmail/) |
 | Browser Use price monitor | Python 3.11.5+ | Residential HTTP(S) | [`price_monitor.py`](examples/browser-use-price-monitor/price_monitor.py) | [Browser Use integration](https://proxidize.com/integrations/browser-use/) |
+| Higgsfield localized social ads | Python 3.11.5+ | Residential preflight + mobile verification | [`campaign.py`](examples/higgsfield-localized-social-ads/campaign.py) | [Higgsfield campaign guide](https://proxidize.com/blog/higgsfield-ai-social-media-ads/) |
 | aiohttp | Python 3.11.5+ | Mobile or residential HTTP(S) | [`check_proxy.py`](examples/aiohttp/check_proxy.py) | [aiohttp integration](https://proxidize.com/integrations/python-aiohttp/) |
 | PycURL | Python 3.11.5+ | Mobile or residential HTTPS | [`check_proxy.py`](examples/pycurl/check_proxy.py) | [PycURL integration](https://proxidize.com/integrations/pycurl/) |
 | Playwright | Node.js 24+ | Mobile or residential HTTPS | [`node.mjs`](examples/playwright/node.mjs) | [Playwright integration](https://proxidize.com/integrations/playwright/) |
@@ -180,6 +181,16 @@ uv run python examples/browser-use-price-monitor/price_monitor.py fixture \
 ```
 
 See [`examples/browser-use-price-monitor/README.md`](examples/browser-use-price-monitor/README.md) for Browser Use custom-proxy eligibility, geographic routes, sticky sessions, and rotation boundaries.
+
+The Higgsfield workflow has a separate secret-safe template and deterministic fixture:
+
+```bash
+cp examples/higgsfield-localized-social-ads/.env.example \
+  .env.higgsfield.local
+uv run python examples/higgsfield-localized-social-ads/campaign.py fixture
+```
+
+See [`examples/higgsfield-localized-social-ads/README.md`](examples/higgsfield-localized-social-ads/README.md) for evidence-gated creative generation, cost caps, localized preflight checks, and official-channel promotion guidance.
 
 ### cURL, PHP, Go, Java, C#, and Ruby
 

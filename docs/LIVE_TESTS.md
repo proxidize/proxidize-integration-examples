@@ -89,6 +89,26 @@ The UDP test was considered successful only after all of these stages completed:
 
 The validation run received nine response datagrams and completed the QUIC handshake in approximately 495 ms. That number is a single functional check, not a latency benchmark or service-level claim.
 
+## Higgsfield localized social-video workflow
+
+The repository includes a controlled workflow that uses a residential route to verify an approved campaign landing page, submits an evidence-gated vertical video brief to Higgsfield after an API-returned cost estimate, and uses a mobile route to verify the landing page again before promotion.
+
+The controlled test completed on December 1, 2026:
+
+| Check | Sanitized result |
+| --- | --- |
+| Residential preflight | U.S. country match; six approved landing-page facts found in 4,307 ms |
+| API estimates | $0.8675 for 5 seconds, $1.7350 for 10 seconds, and $2.6025 for 15 seconds at the selected 720p configuration |
+| Accepted Higgsfield request | Completed after 20 polls and 174,184 ms |
+| Accepted media | H.264, 720 × 1280, 24 fps, 5.042 seconds, 2,811,870 bytes |
+| Mobile postflight | U.S. country match; the same six facts found in 2,201 ms |
+| Claim gate | Six facts checked, six used in the long-form caption, zero unverified claims |
+| Publication | Not automated; requires human approval and an official connector or ad manager |
+
+The first technically successful render was rejected during visual QA because two sampled frames contained invented lettering. The brief was tightened to use pictorial-only elements, and a second bounded generation passed review across five sampled frames. Both five-second requests had the same $0.8675 API estimate, for a combined estimate of $1.7350; the provider's billing view remains authoritative for the charged amount.
+
+The public record excludes the Higgsfield key, proxy credentials, exit IPs, remote asset URLs, request IDs, cookies, and browser state. Timings are functional observations from one run, not service benchmarks.
+
 ## Safety and interpretation
 
 - An IP-check request validates routing, authentication, and visible egress. It does not establish success against every destination.
