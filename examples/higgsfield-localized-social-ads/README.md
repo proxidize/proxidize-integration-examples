@@ -72,4 +72,4 @@ Outputs go to `.local/higgsfield-localized-social-ads/`, which Git ignores. The 
 
 Higgsfield credentials use the `KEY_ID:KEY_SECRET` format and must remain server-side. Rotate any key that appears in a message, screenshot, log, or repository. Generated outputs are temporary, so move approved assets into your own storage before the provider's retention window ends.
 
-Read the complete guide at [Create Localized Social Media Ads With Higgsfield AI and Proxidize](https://proxidize.com/blog/higgsfield-ai-social-media-ads/).
+Open the [Higgsfield proxy integration](https://proxidize.com/integrations/higgsfield/) for the concise setup, or read the complete guide at [Create Localized Social Media Ads With Higgsfield AI and Proxidize](https://proxidize.com/blog/higgsfield-ai-social-media-ads/).

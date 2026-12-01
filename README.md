@@ -19,7 +19,7 @@ Choose a runnable example below, then open its Proxidize guide for setup details
 | HTTPX | Python 3.11.5+ | Mobile or residential HTTPS | [`httpx_example.py`](examples/python/httpx_example.py) | [Requests and HTTPX integration](https://proxidize.com/integrations/python-requests-httpx/) |
 | AgentMail price monitor | Python 3.11.5+ | Residential HTTPS | [`monitor.py`](examples/agentmail-price-monitor/monitor.py) | [AgentMail integration](https://proxidize.com/integrations/agentmail/) |
 | Browser Use price monitor | Python 3.11.5+ | Residential HTTP(S) | [`price_monitor.py`](examples/browser-use-price-monitor/price_monitor.py) | [Browser Use integration](https://proxidize.com/integrations/browser-use/) |
-| Higgsfield localized social ads | Python 3.11.5+ | Residential preflight + mobile verification | [`campaign.py`](examples/higgsfield-localized-social-ads/campaign.py) | [Higgsfield campaign guide](https://proxidize.com/blog/higgsfield-ai-social-media-ads/) |
+| Higgsfield localized social ads | Python 3.11.5+ | Residential preflight + mobile verification | [`campaign.py`](examples/higgsfield-localized-social-ads/campaign.py) | [Higgsfield integration](https://proxidize.com/integrations/higgsfield/) |
 | aiohttp | Python 3.11.5+ | Mobile or residential HTTP(S) | [`check_proxy.py`](examples/aiohttp/check_proxy.py) | [aiohttp integration](https://proxidize.com/integrations/python-aiohttp/) |
 | PycURL | Python 3.11.5+ | Mobile or residential HTTPS | [`check_proxy.py`](examples/pycurl/check_proxy.py) | [PycURL integration](https://proxidize.com/integrations/pycurl/) |
 | Playwright | Node.js 24+ | Mobile or residential HTTPS | [`node.mjs`](examples/playwright/node.mjs) | [Playwright integration](https://proxidize.com/integrations/playwright/) |
