@@ -41,6 +41,80 @@ uv run python examples/browser-use-price-monitor/price_monitor.py fixture \
 
 It validates the same structured output contract used for live Browser Use runs, records a baseline, and prints only non-secret observation fields.
 
+## Review the mobile-vs-residential benchmark plan
+
+`benchmark.py` adds a reproducible comparison harness around the same task and
+validator. It interleaves mobile/residential and sticky/rotating routes in
+seeded blocks, records every valid, invalid, or cloud-failed trial, and produces
+route-level and network-level summaries.
+
+Generate the 40-run pilot plan without credentials, proxy traffic, or a Browser
+Use call:
+
+```bash
+python3 examples/browser-use-price-monitor/benchmark.py plan \
+  examples/browser-use-price-monitor/benchmark-routes.example.json \
+  --runs-per-route 10 \
+  --max-total-cost-usd 5.00
+```
+
+Exercise the summary logic against the synthetic fixture:
+
+```bash
+python3 examples/browser-use-price-monitor/benchmark.py summarize \
+  examples/browser-use-price-monitor/fixtures/benchmark-trials.jsonl
+```
+
+The fixture contains invented measurements for testing code paths. Do not cite
+it as a live benchmark result.
+
+Before a live pilot, copy `benchmark-routes.example.json` to the ignored
+`.local/` directory:
+
+```bash
+cp examples/browser-use-price-monitor/benchmark-routes.example.json \
+  .local/browser-use-benchmark-routes.json
+```
+
+Replace every placeholder with the complete dashboard-generated username for
+that route, then set this path in the private environment file:
+
+```dotenv
+PRICE_MONITOR_ROUTES_FILE=.local/browser-use-benchmark-routes.json
+```
+
+Preserve `network_type` as `mobile` or `residential`; the field is reporting
+metadata and does not change the actual route selected by the username.
+
+Set a deliberate `BROWSER_USE_MAX_COST_USD` per-run cap in the private env
+file. Then supply a separate hard cap for the entire benchmark:
+
+```bash
+uv run --env-file .env.browser-use.local \
+  python examples/browser-use-price-monitor/benchmark.py run \
+  --runs-per-route 10 \
+  --max-total-cost-usd 5.00 \
+  --output .local/browser-use-benchmark/pilot-2027.jsonl \
+  --confirm-paid-run \
+  --confirm-authorized-target
+```
+
+The two confirmation flags are intentional. Run the command only after the
+target owner, task, and budget are approved. The harness starts another trial
+only when the remaining total budget can cover the full per-run cap. If a
+cloud timeout leaves cost unknown, it reserves that full cap rather than
+assuming the failed client call was free.
+
+The JSONL dataset excludes run IDs, full agent output, proxy usernames,
+passwords, API keys, exit IPs, cookies, screenshots, and recordings. It stores
+the route label, network and session types, validation outcome, sanitized
+failure class, coarse location fields, duration, and reported Browser Use cost.
+There are no automatic retries, so the first-attempt valid-result rate remains
+visible.
+
+This repository includes the testable protocol and synthetic fixture. It does
+not claim that the 40-run pilot or a larger benchmark has been executed.
+
 ## Run a live observation
 
 Set an approved HTTPS product URL and an exact product name or SKU, then run all configured routes:

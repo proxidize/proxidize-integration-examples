@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "routes": [
+    {
+      "label": "us-mobile-sticky",
+      "country_code": "US",
+      "network_type": "mobile",
+      "session_mode": "sticky",
+      "username": "mobile-username-for-one-sticky-session"
+    },
+    {
+      "label": "us-mobile-rotating",
+      "country_code": "US",
+      "network_type": "mobile",
+      "session_mode": "rotating",
+      "username_template": "mobile-username-with-{session_id}-as-the-session-token"
+    },
+    {
+      "label": "us-residential-sticky",
+      "country_code": "US",
+      "network_type": "residential",
+      "session_mode": "sticky",
+      "username": "residential-username-for-one-sticky-session"
+    },
+    {
+      "label": "us-residential-rotating",
+      "country_code": "US",
+      "network_type": "residential",
+      "session_mode": "rotating",
+      "username_template": "residential-username-with-{session_id}-as-the-session-token"
+    }
+  ]
+}

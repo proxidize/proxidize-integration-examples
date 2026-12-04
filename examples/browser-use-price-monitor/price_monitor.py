@@ -135,6 +135,7 @@ class ProxyRoute:
     label: str
     country_code: str
     session_mode: str
+    network_type: str = "unspecified"
     username: str | None = None
     username_template: str | None = None
     expected_city: str | None = None
@@ -146,6 +147,11 @@ class ProxyRoute:
             )
         if not re.fullmatch(r"[A-Z]{2}", self.country_code):
             raise ValueError(f"{self.label}: country_code must be a two-letter code")
+        if self.network_type not in {"mobile", "residential", "unspecified"}:
+            raise ValueError(
+                f'{self.label}: network_type must be "mobile", "residential", '
+                'or "unspecified"'
+            )
         if self.session_mode == "sticky":
             if not self.username or self.username_template:
                 raise ValueError(f"{self.label}: sticky routes require only username")
@@ -217,6 +223,7 @@ def route_from_dict(value: object) -> ProxyRoute:
         "label",
         "country_code",
         "session_mode",
+        "network_type",
         "username",
         "username_template",
         "expected_city",
@@ -230,6 +237,7 @@ def route_from_dict(value: object) -> ProxyRoute:
         label=str(value.get("label", "")).strip(),
         country_code=str(value.get("country_code", "")).strip().upper(),
         session_mode=str(value.get("session_mode", "")).strip().lower(),
+        network_type=str(value.get("network_type", "unspecified")).strip().lower(),
         username=str(value["username"]).strip() if value.get("username") else None,
         username_template=(
             str(value["username_template"]).strip()
@@ -631,6 +639,11 @@ def redact_error(error: BaseException, secrets_to_hide: list[str]) -> str:
     message = re.sub(
         r'(?i)(["\']?(?:username|password|api[_-]?key)["\']?\s*[:=]\s*["\']?)[^,"\'\s}]+',
         r"\1[REDACTED]",
+        message,
+    )
+    message = re.sub(
+        r"(?<![\w.])(?:\d{1,3}\.){3}\d{1,3}(?![\w.])",
+        "[IP_REDACTED]",
         message,
     )
     return message[:1_000]

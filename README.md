@@ -182,6 +182,11 @@ uv run python examples/browser-use-price-monitor/price_monitor.py fixture \
 
 See [`examples/browser-use-price-monitor/README.md`](examples/browser-use-price-monitor/README.md) for Browser Use custom-proxy eligibility, geographic routes, sticky sessions, and rotation boundaries.
 
+The same example also includes a credential-free mobile-vs-residential
+benchmark plan, a synthetic summary fixture, and a live runner with explicit
+target-authorization and total-cost gates. The repository does not present the
+fixture as measured performance data.
+
 The Higgsfield workflow has a separate secret-safe template and deterministic fixture:
 
 ```bash
